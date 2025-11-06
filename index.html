@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<div class="body">
+    <div class="navbar"> 
+
+        <i class="fa-solid fa-bars menu-toggle" onclick="toggleMenu()"></i>
+
+        <div class="navigation-center">
+
+            
+            
+            <ul>
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="studies.html">Case Studies</a></li>
+
+                <li><a href="testimonials.html">Testimonials</a></li>
+
+                <li><a href="work.html">Recent Work</a></li>
+
+                <li><a href="contact.html">Get In Touch</a></li>
+            </ul>
+
+        </div>
+
+            
+        <div class="navigation-right">
+            <div class="socials">
+                <img class="image1" src="./images/LinkedIn.svg" alt="LinkedIn Logo">
+
+                <img class="image2" src="./images/Behance.svg" alt="Behance Logo">
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="content">
+
+    <div class="aboutme">
+        <h1 class="name">Kevin L Queen</h1>
+        <textarea class="about">👋 Hi, I’m Kevin — a full-stack developer with a creative edge and systems mindset.
+        I build elegant, scalable digital experiences using a robust toolkit: Java, JavaScript, HTML, CSS, React (with TypeScript), and Python form the backbone of my frontend and backend development. I architect data-driven applications with Firebase, SQL, and seamless RESTful API integration, and I specialize in API development that’s both intuitive and performant.
+
+        Whether I’m designing responsive interfaces, optimizing backend flows, or mapping user journeys into code, I bring strategic rigor and creative flair to every project. My work is grounded in clean architecture, accessibility, and storytelling — because great tech should feel as immersive and intentional as great hospitality.
+        </textarea>
+    
+        <div class="button">
+            <h3 class="calltoaction">Let's get started</h3>
+            <img class="arrow" src="images/Vector (1).svg" alt="Arrow pointing right">
+
+        </div>
+    </div>
+    <div class="aboutme2">
+        <div class="headshot">
+        <img class="selfie" src="images/IMG_4047.JPEG" alt="" class="src">
+
+        </div>
+    </div>
+    </div>
+</div>
+
+    <div class="footer"> 
+
+        <div class="workedwith">
+
+            <h3>worked with</h3>
+            
+            <ul>
+                <li class="image1"><img src="images/Logo 1.svg" alt=""></li>
+
+                <li class="image1"><img src="images/Logo 2.svg" alt=""></li>
+
+                <li class="image1"><img src="images/Logo 3.svg" alt=""></li>
+
+                <li class="image1"><img src="images/Logo 4.svg" alt=""></li>
+
+                <li class="image1"><img src="images/Logo 5.svg" alt=""></li>
+            </ul>
+
+        </div>
+
+
+<script>
+function toggleMenu() {
+    const navigationCenter = document.querySelector('.navigation-center');
+    const menuToggle = document.querySelector('.menu-toggle');
+    
+    navigationCenter.classList.toggle('active');
+    
+    
+    if (navigationCenter.classList.contains('active')) {
+        menuToggle.classList.remove('fa-bars');
+        menuToggle.classList.add('fa-times');
+    } else {
+        menuToggle.classList.remove('fa-times');
+        menuToggle.classList.add('fa-bars');
+    }
+}
+
+
+document.querySelectorAll('.navigation-center a').forEach(link => {
+    link.addEventListener('click', () => {
+        const navigationCenter = document.querySelector('.navigation-center');
+        const menuToggle = document.querySelector('.menu-toggle');
+        
+        navigationCenter.classList.remove('active');
+        menuToggle.classList.remove('fa-times');
+        menuToggle.classList.add('fa-bars');
+    });
+});
+
+document.addEventListener('click', (e) => {
+    const navigationCenter = document.querySelector('.navigation-center');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navbar = document.querySelector('.navbar');
+    
+    if (!navbar.contains(e.target) && navigationCenter.classList.contains('active')) {
+        navigationCenter.classList.remove('active');
+        menuToggle.classList.remove('fa-times');
+        menuToggle.classList.add('fa-bars');
+    }
+});
+</script>
+
+</body>
+
+</html>
